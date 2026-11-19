@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غذاء ملكات بلدي | آل عاصم</title>
+<meta name="description" content="غذاء ملكات بلدي من آل عاصم، عبوة بـ 175 جنيه. اطلب واستلم وادفع عند الاستلام.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030A18">
+<link rel="icon" href="/logo-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="آل عاصم">
+<meta property="og:title" content="غذاء ملكات بلدي | آل عاصم">
+<meta property="og:description" content="غذاء ملكات بلدي من آل عاصم، عبوة بـ 175 جنيه. اطلب واستلم وادفع عند الاستلام.">
+<meta property="og:url" content="https://aal-assem.github.io/product/royal-jelly-local">
+<meta property="og:image" content="https://aal-assem.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><meta http-equiv="refresh" content="0; url=https://aal-assem.pages.dev/product/royal-jelly-local"></noscript>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #030A18; color: #F3E9D2;
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+  img { width: 96px; height: 96px; border-radius: 50%; }
+  p { margin: 12px 0 0; }
+  #fallback { display: none; margin-top: 16px; }
+  a.btn { display: block; margin: 10px auto 0; max-width: 280px; padding: 12px 16px; border-radius: 10px; text-decoration: none;
+          background: #C9A24B; color: #030A18; font-weight: 700; }
+  a.alt { background: transparent; color: #C9A24B; border: 1px solid #C9A24B; font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/logo-192.png" alt="آل عاصم">
+  <p id="status">جاري فتح متجر آل عاصم…</p>
+  <div id="fallback">
+    <p>الموقع مش بيفتح دلوقتي. اطلب على واتساب وهنرد عليك بنفسنا:</p>
+    <a class="btn" id="wa" href="https://wa.me/201027771361">اطلب على واتساب</a>
+    <div id="links"></div>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var C = {"targets":["https://aal-assem.pages.dev","https://aal-asim.vercel.app"],"base":"","probePath":"/robots.txt","probeMs":2500,"cfgMs":1200};
+  var done = false;
+  var rest = location.pathname;
+  if (C.base && rest.indexOf(C.base) === 0) rest = rest.slice(C.base.length);
+  rest = rest.replace(/index\.html$/, "");
+  if (rest.charAt(0) !== "/") rest = "/" + rest;
+  var suffix = rest + location.search + location.hash;
+
+  function go(t) { if (done) return; done = true; location.replace(t + suffix); }
+
+  function probe(t) {
+    return new Promise(function (ok, fail) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); fail(t); }, C.probeMs);
+      fetch(t + C.probePath + "?r=" + Date.now(), { mode: "no-cors", cache: "no-store", signal: ctl ? ctl.signal : undefined })
+        .then(function () { clearTimeout(timer); ok(t); }, function () { clearTimeout(timer); fail(t); });
+    });
+  }
+
+  function preferredOrder(cfg) {
+    var order = C.targets.slice();
+    var active = cfg && typeof cfg.active === "string" ? cfg.active.replace(/\/+$/, "") : "";
+    var i = order.indexOf(active);
+    if (i > 0) { order.splice(i, 1); order.unshift(active); }
+    return order;
+  }
+
+  function showFallback() {
+    if (done) return;
+    document.getElementById("status").style.display = "none";
+    document.getElementById("fallback").style.display = "block";
+    var box = document.getElementById("links");
+    C.targets.forEach(function (t, n) {
+      var a = document.createElement("a");
+      a.className = "btn alt"; a.href = t + suffix;
+      a.textContent = n === 0 ? "جرّب فتح الموقع" : "جرّب الرابط الاحتياطي";
+      box.appendChild(a);
+    });
+  }
+
+  // Ask every shop at once and read target.json at the same time.
+  var results = {};
+  var probes = C.targets.map(function (t) {
+    return probe(t).then(function () { results[t] = true; }, function () { results[t] = false; });
+  });
+  var cfgTimer;
+  var cfg = Promise.race([
+    fetch("/target.json?r=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+    new Promise(function (ok) { cfgTimer = setTimeout(function () { ok(null); }, C.cfgMs); })
+  ]);
+
+  cfg.then(function (c) {
+    clearTimeout(cfgTimer);
+    var order = preferredOrder(c);
+    function decide() {
+      for (var i = 0; i < order.length; i++) {
+        var t = order[i];
+        if (results[t] === true) return go(t);
+        if (results[t] === undefined) return; // a better choice is still being checked
+      }
+      showFallback(); // every shop failed from this phone
+    }
+    probes.forEach(function (p) { p.then(decide); });
+    decide();
+  });
+})();
+</script>
+</body>
+</html>
